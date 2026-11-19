@@ -57,13 +57,17 @@ def create_book():
 def edit_book(book_id):
     require_login()
     book = books.get_book(book_id)
+    if book["user_id"] != session["user_id"]:
+        abort(403)
     return render_template("edit_book.html", book=book)
 
 @app.route("/update_book", methods=["POST"])
 def update_book():
     require_login()
     book_id = request.form["book_id"]
-    books.get_book(book_id)
+    book = books.get_book(book_id)
+    if book["user_id"] != session["user_id"]:
+        abort(403)
     title, author, year, description = read_book_form()
     books.update_book(book_id, title, author, year, description)
     return redirect("/book/" + str(book_id))
@@ -72,6 +76,8 @@ def update_book():
 def remove_book(book_id):
     require_login()
     book = books.get_book(book_id)
+    if book["user_id"] != session["user_id"]:
+        abort(403)
 
     if request.method == "GET":
         return render_template("remove_book.html", book=book)
