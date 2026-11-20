@@ -57,6 +57,8 @@ def create_book():
 def edit_book(book_id):
     require_login()
     book = books.get_book(book_id)
+    if not book:
+        abort(404)
     if book["user_id"] != session["user_id"]:
         abort(403)
     return render_template("edit_book.html", book=book)
@@ -66,6 +68,8 @@ def update_book():
     require_login()
     book_id = request.form["book_id"]
     book = books.get_book(book_id)
+    if not book:
+        abort(404)
     if book["user_id"] != session["user_id"]:
         abort(403)
     title, author, year, description = read_book_form()
@@ -76,6 +80,8 @@ def update_book():
 def remove_book(book_id):
     require_login()
     book = books.get_book(book_id)
+    if not book:
+        abort(404)
     if book["user_id"] != session["user_id"]:
         abort(403)
 
