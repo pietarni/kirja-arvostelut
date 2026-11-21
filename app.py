@@ -1,3 +1,4 @@
+import re
 import sqlite3
 
 from flask import Flask
@@ -15,8 +16,19 @@ def require_login():
         abort(403)
 
 def read_book_form():
-    return (request.form["title"], request.form["author"],
-            request.form["year"], request.form["description"])
+    title = request.form["title"]
+    author = request.form["author"]
+    year = request.form["year"]
+    description = request.form["description"]
+    if not title or len(title) > 100:
+        abort(403)
+    if not author or len(author) > 100:
+        abort(403)
+    if not re.search("^[0-9]{1,4}$", year):
+        abort(403)
+    if len(description) > 5000:
+        abort(403)
+    return title, author, year, description
 
 @app.route("/")
 def index():
