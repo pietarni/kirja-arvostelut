@@ -18,3 +18,15 @@ def check_login(username, password):
     if check_password_hash(password_hash, password):
         return user_id
     return None
+
+def get_user(user_id):
+    sql = "SELECT id, username FROM users WHERE id = ?"
+    result = db.query(sql, [user_id])
+    return result[0] if result else None
+
+def get_books(user_id):
+    sql = """SELECT id, title, author
+             FROM books
+             WHERE user_id = ?
+             ORDER BY id DESC"""
+    return db.query(sql, [user_id])

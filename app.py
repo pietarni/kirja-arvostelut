@@ -105,6 +105,14 @@ def remove_book(book_id):
         return redirect("/")
     return redirect("/book/" + str(book_id))
 
+@app.route("/user/<int:user_id>")
+def show_user(user_id):
+    user = users.get_user(user_id)
+    if not user:
+        abort(404)
+    user_books = users.get_books(user_id)
+    return render_template("show_user.html", user=user, books=user_books)
+
 @app.route("/register")
 def register():
     return render_template("register.html")

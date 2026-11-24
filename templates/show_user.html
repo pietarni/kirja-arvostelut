@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Käyttäjä {{ user.username }}{% endblock %}
+
+{% block content %}
+<h2>Käyttäjä {{ user.username }}</h2>
+
+<h3>Tilastot</h3>
+<ul>
+  <li>Lisättyjä kirjoja: {{ books | count }}</li>
+</ul>
+
+<h3>Lisätyt kirjat</h3>
+{% if books %}
+<ul>
+  {% for book in books %}
+  <li><a href="/book/{{ book.id }}">{{ book.title }}</a> ({{ book.author }})</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Käyttäjä ei ole vielä lisännyt kirjoja.</p>
+{% endif %}
+{% endblock %}

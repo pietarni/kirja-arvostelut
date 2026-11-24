@@ -13,7 +13,7 @@
 <ul>
   <li>Kirjailija: {{ book.author }}</li>
   <li>Julkaisuvuosi: {{ book.year }}</li>
-  <li>Lisännyt: {{ book.username }}</li>
+  <li>Lisännyt: <a href="/user/{{ book.user_id }}">{{ book.username }}</a></li>
 </ul>
 <p>
   {{ book.description }}

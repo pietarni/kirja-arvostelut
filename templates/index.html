@@ -10,7 +10,7 @@
   {% for book in books %}
   <li>
     <a href="/book/{{ book.id }}">{{ book.title }}</a> ({{ book.author }}),
-    lisännyt {{ book.username }}
+    lisännyt <a href="/user/{{ book.user_id }}">{{ book.username }}</a>
   </li>
   {% endfor %}
 </ul>
