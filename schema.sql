@@ -12,3 +12,16 @@ CREATE TABLE books (
     description TEXT,
     user_id INTEGER REFERENCES users
 );
+
+CREATE TABLE classes (
+    id INTEGER PRIMARY KEY,
+    title TEXT,
+    value TEXT
+);
+
+CREATE TABLE book_classes (
+    id INTEGER PRIMARY KEY,
+    book_id INTEGER REFERENCES books,
+    title TEXT,
+    value TEXT
+);

@@ -31,10 +31,11 @@ Asenna `flask`-kirjasto:
 $ pip install flask
 ```
 
-Luo tietokannan taulut:
+Luo tietokannan taulut ja lisää luokittelun vaihtoehdot:
 
 ```
 $ sqlite3 database.db < schema.sql
+$ sqlite3 database.db < init.sql
 ```
 
 Voit käynnistää sovelluksen näin:
