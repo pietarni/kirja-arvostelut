@@ -21,6 +21,17 @@
     <label for="description">Kuvaus</label>: <br />
     <textarea name="description" id="description" rows="8" cols="60" maxlength="5000"></textarea>
   </p>
+  {% for class in classes %}
+  <p>
+    <label for="class_{{ loop.index }}">{{ class }}</label>: <br />
+    <select name="classes" id="class_{{ loop.index }}">
+      <option value="">(valitse)</option>
+      {% for option in classes[class] %}
+      <option value="{{ class }}:{{ option }}">{{ option }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  {% endfor %}
   <input type="submit" value="Lisää kirja" />
 </form>
 {% endblock %}

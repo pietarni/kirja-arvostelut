@@ -1,10 +1,26 @@
 import db
 
-def add_book(title, author, year, description, user_id):
+def get_all_classes():
+    sql = "SELECT title, value FROM classes ORDER BY id"
+    result = db.query(sql)
+
+    classes = {}
+    for title, value in result:
+        if title not in classes:
+            classes[title] = []
+        classes[title].append(value)
+    return classes
+
+def add_book(title, author, year, description, user_id, classes):
     sql = """INSERT INTO books (title, author, year, description, user_id)
              VALUES (?, ?, ?, ?, ?)"""
     db.execute(sql, [title, author, year, description, user_id])
-    return db.last_insert_id()
+    book_id = db.last_insert_id()
+
+    sql = "INSERT INTO book_classes (book_id, title, value) VALUES (?, ?, ?)"
+    for class_title, class_value in classes:
+        db.execute(sql, [book_id, class_title, class_value])
+    return book_id
 
 def get_books():
     sql = """SELECT books.id, books.title, books.author,
@@ -44,5 +60,7 @@ def find_books(query):
     return db.query(sql, [like, like, like])
 
 def remove_book(book_id):
+    sql = "DELETE FROM book_classes WHERE book_id = ?"
+    db.execute(sql, [book_id])
     sql = "DELETE FROM books WHERE id = ?"
     db.execute(sql, [book_id])

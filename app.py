@@ -30,6 +30,23 @@ def read_book_form():
         abort(403)
     return title, author, year, description
 
+def read_book_classes():
+    all_classes = books.get_all_classes()
+    classes = []
+    for entry in request.form.getlist("classes"):
+        if not entry:
+            continue
+        parts = entry.split(":")
+        if len(parts) != 2:
+            abort(403)
+        class_title, class_value = parts
+        if class_value not in all_classes.get(class_title, []):
+            abort(403)
+        if class_title in [title for title, _ in classes]:
+            abort(403)
+        classes.append((class_title, class_value))
+    return classes
+
 @app.route("/")
 def index():
     all_books = books.get_books()
@@ -55,14 +72,16 @@ def show_book(book_id):
 @app.route("/new_book")
 def new_book():
     require_login()
-    return render_template("new_book.html")
+    classes = books.get_all_classes()
+    return render_template("new_book.html", classes=classes)
 
 @app.route("/create_book", methods=["POST"])
 def create_book():
     require_login()
     title, author, year, description = read_book_form()
+    classes = read_book_classes()
     user_id = session["user_id"]
-    book_id = books.add_book(title, author, year, description, user_id)
+    book_id = books.add_book(title, author, year, description, user_id, classes)
     return redirect("/book/" + str(book_id))
 
 @app.route("/edit_book/<int:book_id>")
