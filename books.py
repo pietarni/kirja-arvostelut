@@ -43,6 +43,10 @@ def get_book(book_id):
     result = db.query(sql, [book_id])
     return result[0] if result else None
 
+def get_classes(book_id):
+    sql = "SELECT title, value FROM book_classes WHERE book_id = ? ORDER BY id"
+    return db.query(sql, [book_id])
+
 def update_book(book_id, title, author, year, description):
     sql = """UPDATE books SET title = ?,
                               author = ?,

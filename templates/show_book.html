@@ -13,6 +13,9 @@
 <ul>
   <li>Kirjailija: {{ book.author }}</li>
   <li>Julkaisuvuosi: {{ book.year }}</li>
+  {% for class in classes %}
+  <li>{{ class.title }}: {{ class.value }}</li>
+  {% endfor %}
   <li>Lisännyt: <a href="/user/{{ book.user_id }}">{{ book.username }}</a></li>
 </ul>
 <p>
