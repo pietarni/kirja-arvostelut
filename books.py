@@ -47,13 +47,20 @@ def get_classes(book_id):
     sql = "SELECT title, value FROM book_classes WHERE book_id = ? ORDER BY id"
     return db.query(sql, [book_id])
 
-def update_book(book_id, title, author, year, description):
+def update_book(book_id, title, author, year, description, classes):
     sql = """UPDATE books SET title = ?,
                               author = ?,
                               year = ?,
                               description = ?
                           WHERE id = ?"""
     db.execute(sql, [title, author, year, description, book_id])
+
+    sql = "DELETE FROM book_classes WHERE book_id = ?"
+    db.execute(sql, [book_id])
+
+    sql = "INSERT INTO book_classes (book_id, title, value) VALUES (?, ?, ?)"
+    for class_title, class_value in classes:
+        db.execute(sql, [book_id, class_title, class_value])
 
 def find_books(query):
     sql = """SELECT id, title, author

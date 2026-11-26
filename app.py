@@ -93,7 +93,13 @@ def edit_book(book_id):
         abort(404)
     if book["user_id"] != session["user_id"]:
         abort(403)
-    return render_template("edit_book.html", book=book)
+
+    all_classes = books.get_all_classes()
+    classes = {}
+    for class_title, class_value in books.get_classes(book_id):
+        classes[class_title] = class_value
+    return render_template("edit_book.html", book=book,
+                           all_classes=all_classes, classes=classes)
 
 @app.route("/update_book", methods=["POST"])
 def update_book():
@@ -105,7 +111,8 @@ def update_book():
     if book["user_id"] != session["user_id"]:
         abort(403)
     title, author, year, description = read_book_form()
-    books.update_book(book_id, title, author, year, description)
+    classes = read_book_classes()
+    books.update_book(book_id, title, author, year, description, classes)
     return redirect("/book/" + str(book_id))
 
 @app.route("/remove_book/<int:book_id>", methods=["GET", "POST"])
