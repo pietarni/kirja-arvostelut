@@ -68,7 +68,9 @@ def show_book(book_id):
     if not book:
         abort(404)
     classes = books.get_classes(book_id)
-    return render_template("show_book.html", book=book, classes=classes)
+    reviews = books.get_reviews(book_id)
+    return render_template("show_book.html", book=book, classes=classes,
+                           reviews=reviews)
 
 @app.route("/new_book")
 def new_book():
@@ -83,6 +85,25 @@ def create_book():
     classes = read_book_classes()
     user_id = session["user_id"]
     book_id = books.add_book(title, author, year, description, user_id, classes)
+    return redirect("/book/" + str(book_id))
+
+@app.route("/create_review", methods=["POST"])
+def create_review():
+    require_login()
+    book_id = request.form["book_id"]
+    book = books.get_book(book_id)
+    if not book:
+        abort(404)
+
+    grade = request.form["grade"]
+    comment = request.form["comment"]
+    if not re.search("^[1-5]$", grade):
+        abort(403)
+    if not comment or len(comment) > 1000:
+        abort(403)
+
+    user_id = session["user_id"]
+    books.add_review(book_id, user_id, grade, comment)
     return redirect("/book/" + str(book_id))
 
 @app.route("/edit_book/<int:book_id>")

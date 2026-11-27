@@ -21,4 +21,42 @@
 <p>
   {{ book.description }}
 </p>
+
+<h3>Arvostelut</h3>
+{% if reviews %}
+<ul>
+  {% for review in reviews %}
+  <li>
+    <a href="/user/{{ review.user_id }}">{{ review.username }}</a>,
+    arvosana {{ review.grade }}/5:
+    {{ review.comment }}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Kirjaa ei ole vielä arvosteltu.</p>
+{% endif %}
+
+{% if session.user_id %}
+<h3>Arvostele kirja</h3>
+<form action="/create_review" method="post">
+  <p>
+    <label for="grade">Arvosana</label>: <br />
+    <select name="grade" id="grade" required>
+      <option value="">(valitse)</option>
+      <option value="5">5</option>
+      <option value="4">4</option>
+      <option value="3">3</option>
+      <option value="2">2</option>
+      <option value="1">1</option>
+    </select>
+  </p>
+  <p>
+    <label for="comment">Kommentti</label>: <br />
+    <textarea name="comment" id="comment" rows="5" cols="60" maxlength="1000" required></textarea>
+  </p>
+  <input type="hidden" name="book_id" value="{{ book.id }}" />
+  <input type="submit" value="Lähetä arvostelu" />
+</form>
+{% endif %}
 {% endblock %}

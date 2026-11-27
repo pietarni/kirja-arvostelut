@@ -70,7 +70,24 @@ def find_books(query):
     like = "%" + query + "%"
     return db.query(sql, [like, like, like])
 
+def add_review(book_id, user_id, grade, comment):
+    sql = """INSERT INTO reviews (book_id, user_id, grade, comment)
+             VALUES (?, ?, ?, ?)"""
+    db.execute(sql, [book_id, user_id, grade, comment])
+
+def get_reviews(book_id):
+    sql = """SELECT reviews.grade,
+                    reviews.comment,
+                    users.id user_id,
+                    users.username
+             FROM reviews JOIN users ON reviews.user_id = users.id
+             WHERE reviews.book_id = ?
+             ORDER BY reviews.id DESC"""
+    return db.query(sql, [book_id])
+
 def remove_book(book_id):
+    sql = "DELETE FROM reviews WHERE book_id = ?"
+    db.execute(sql, [book_id])
     sql = "DELETE FROM book_classes WHERE book_id = ?"
     db.execute(sql, [book_id])
     sql = "DELETE FROM books WHERE id = ?"

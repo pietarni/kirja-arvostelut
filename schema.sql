@@ -25,3 +25,11 @@ CREATE TABLE book_classes (
     title TEXT,
     value TEXT
 );
+
+CREATE TABLE reviews (
+    id INTEGER PRIMARY KEY,
+    book_id INTEGER REFERENCES books,
+    user_id INTEGER REFERENCES users,
+    grade INTEGER,
+    comment TEXT
+);
