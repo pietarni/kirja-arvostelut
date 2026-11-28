@@ -30,3 +30,9 @@ def get_books(user_id):
              WHERE user_id = ?
              ORDER BY id DESC"""
     return db.query(sql, [user_id])
+
+def get_review_stats(user_id):
+    sql = """SELECT COUNT(id) review_count, AVG(grade) average_grade
+             FROM reviews
+             WHERE user_id = ?"""
+    return db.query(sql, [user_id])[0]

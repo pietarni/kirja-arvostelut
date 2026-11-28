@@ -8,6 +8,10 @@
 <h3>Tilastot</h3>
 <ul>
   <li>Lisättyjä kirjoja: {{ books | count }}</li>
+  <li>Annettuja arvosteluja: {{ review_stats.review_count }}</li>
+  {% if review_stats.review_count %}
+  <li>Annettujen arvosanojen keskiarvo: {{ "%.1f" | format(review_stats.average_grade) }}</li>
+  {% endif %}
 </ul>
 
 <h3>Lisätyt kirjat</h3>

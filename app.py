@@ -160,7 +160,9 @@ def show_user(user_id):
     if not user:
         abort(404)
     user_books = users.get_books(user_id)
-    return render_template("show_user.html", user=user, books=user_books)
+    review_stats = users.get_review_stats(user_id)
+    return render_template("show_user.html", user=user, books=user_books,
+                           review_stats=review_stats)
 
 @app.route("/register")
 def register():
