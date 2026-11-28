@@ -1,4 +1,5 @@
 import re
+import secrets
 import sqlite3
 
 from flask import Flask
@@ -13,6 +14,12 @@ app.secret_key = config.secret_key
 
 def require_login():
     if "user_id" not in session:
+        abort(403)
+
+def check_csrf():
+    if "csrf_token" not in request.form:
+        abort(403)
+    if request.form["csrf_token"] != session["csrf_token"]:
         abort(403)
 
 def read_book_form():
@@ -82,6 +89,7 @@ def new_book():
 @app.route("/create_book", methods=["POST"])
 def create_book():
     require_login()
+    check_csrf()
     title, author, year, description = read_book_form()
     classes = read_book_classes()
     user_id = session["user_id"]
@@ -91,6 +99,7 @@ def create_book():
 @app.route("/create_review", methods=["POST"])
 def create_review():
     require_login()
+    check_csrf()
     book_id = request.form["book_id"]
     book = books.get_book(book_id)
     if not book:
@@ -126,6 +135,7 @@ def edit_book(book_id):
 @app.route("/update_book", methods=["POST"])
 def update_book():
     require_login()
+    check_csrf()
     book_id = request.form["book_id"]
     book = books.get_book(book_id)
     if not book:
@@ -149,6 +159,7 @@ def remove_book(book_id):
     if request.method == "GET":
         return render_template("remove_book.html", book=book)
 
+    check_csrf()
     if "remove" in request.form:
         books.remove_book(book_id)
         return redirect("/")
@@ -202,6 +213,7 @@ def login():
     if user_id:
         session["user_id"] = user_id
         session["username"] = username
+        session["csrf_token"] = secrets.token_hex(16)
         return redirect("/")
 
     flash("VIRHE: väärä tunnus tai salasana")

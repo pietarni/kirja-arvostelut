@@ -59,6 +59,7 @@
     <label for="comment">Kommentti</label>: <br />
     <textarea name="comment" id="comment" rows="5" cols="60" maxlength="1000" required></textarea>
   </p>
+  <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
   <input type="hidden" name="book_id" value="{{ book.id }}" />
   <input type="submit" value="Lähetä arvostelu" />
 </form>

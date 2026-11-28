@@ -37,6 +37,7 @@
     </select>
   </p>
   {% endfor %}
+  <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
   <input type="hidden" name="book_id" value="{{ book.id }}" />
   <input type="submit" value="Tallenna muutokset" />
 </form>
