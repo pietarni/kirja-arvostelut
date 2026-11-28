@@ -24,6 +24,10 @@
 
 <h3>Arvostelut</h3>
 {% if reviews %}
+<p>
+  Arvosteluja {{ review_stats.review_count }},
+  keskiarvo {{ "%.1f" | format(review_stats.average_grade) }}/5
+</p>
 <ul>
   {% for review in reviews %}
   <li>

@@ -69,8 +69,9 @@ def show_book(book_id):
         abort(404)
     classes = books.get_classes(book_id)
     reviews = books.get_reviews(book_id)
+    review_stats = books.get_review_stats(book_id)
     return render_template("show_book.html", book=book, classes=classes,
-                           reviews=reviews)
+                           reviews=reviews, review_stats=review_stats)
 
 @app.route("/new_book")
 def new_book():

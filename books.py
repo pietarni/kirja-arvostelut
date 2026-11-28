@@ -85,6 +85,12 @@ def get_reviews(book_id):
              ORDER BY reviews.id DESC"""
     return db.query(sql, [book_id])
 
+def get_review_stats(book_id):
+    sql = """SELECT COUNT(id) review_count, AVG(grade) average_grade
+             FROM reviews
+             WHERE book_id = ?"""
+    return db.query(sql, [book_id])[0]
+
 def remove_book(book_id):
     sql = "DELETE FROM reviews WHERE book_id = ?"
     db.execute(sql, [book_id])
